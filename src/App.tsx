@@ -38,7 +38,7 @@ function App() {
             <div className="hero-note"><span className="note-icon"><Leaf size={18} /></span><span>Rooted in our community.<br /><b>Made with nature in mind.</b></span></div>
           </div>
           <div className="hero-art">
-            <div className="hero-photo-wrap"><img src="/gold-high-oil-poster.png" alt="Gold High Oil avocado oil, made in Uganda" /></div>
+            <div className="hero-photo-wrap"><img src={`${import.meta.env.BASE_URL}gold-high-oil-poster.png`} alt="Gold High Oil avocado oil, made in Uganda" /></div>
             <div className="floating-note"><span className="drop-icon"><Droplets size={22} /></span><span><strong>Grown by nature</strong><small>Made locally in Yumbe</small></span></div>
             <span className="sun-stamp">PURE<br />&amp; LOCAL</span>
           </div>
@@ -53,7 +53,7 @@ function App() {
         </section>
 
         <section className="story section" id="business">
-          <div className="story-image"><img src="/gold-high-oil-poster.png" alt="Fresh avocados and Gold High Oil products" /><span className="image-caption">A LOCAL PRODUCT, WITH A NATURAL ROOT</span></div>
+          <div className="story-image"><img src={`${import.meta.env.BASE_URL}gold-high-oil-poster.png`} alt="Fresh avocados and Gold High Oil products" /><span className="image-caption">A LOCAL PRODUCT, WITH A NATURAL ROOT</span></div>
           <div className="story-copy"><span className="eyebrow">BUSINESS DESCRIPTION</span><h2>Good things grow<br />when we <em>grow together.</em></h2><p>The Lokopio Community Avocado Oil Production Project is a community-based business that collects surplus avocados from farmers and transforms them into avocado oil for sale.</p><p>The project aims to create employment, support farmers and improve household incomes.</p><a className="text-link green-link" href="#activities">Explore the activities <ArrowRight size={16} /></a><span className="story-decoration"><Leaf size={74} /></span></div>
         </section>
 
@@ -83,8 +83,8 @@ function App() {
         <section className="products section" id="products">
           <div className="section-heading"><div><span className="eyebrow">MEET OUR AVOCADO OIL</span><h2>Goodness, <em>bottled.</em></h2></div><p>Pure. Natural. Local.<br />Choose a size that suits you.</p></div>
           <div className="product-grid">
-            <article className="product-card"><div className="product-image bottle"><span className="product-badge">EVERYDAY SIZE</span><img src="/gold-high-oil-poster.png" alt="Gold High Oil 250 ml bottle" /></div><div className="product-info"><div><h3>Avocado Oil</h3><p>Pure nature, in every drop.</p></div><span className="size">250 ml</span></div></article>
-            <article className="product-card"><div className="product-image jug"><span className="product-badge">FAMILY SIZE</span><img src="/gold-high-oil-poster.png" alt="Gold High Oil 1 litre container" /></div><div className="product-info"><div><h3>Avocado Oil</h3><p>More goodness to share.</p></div><span className="size">1 litre</span></div></article>
+            <article className="product-card"><div className="product-image bottle"><span className="product-badge">EVERYDAY SIZE</span><img src={`${import.meta.env.BASE_URL}gold-high-oil-poster.png`} alt="Gold High Oil 250 ml bottle" /></div><div className="product-info"><div><h3>Avocado Oil</h3><p>Pure nature, in every drop.</p></div><span className="size">250 ml</span></div></article>
+            <article className="product-card"><div className="product-image jug"><span className="product-badge">FAMILY SIZE</span><img src={`${import.meta.env.BASE_URL}gold-high-oil-poster.png`} alt="Gold High Oil 1 litre container" /></div><div className="product-info"><div><h3>Avocado Oil</h3><p>More goodness to share.</p></div><span className="size">1 litre</span></div></article>
             <aside className="product-aside"><span className="aside-leaf"><Leaf /></span><span className="eyebrow">FROM OUR HOME TO YOURS</span><h3>Healthy choices<br />start close to home.</h3><p>Produced in Lokopio Village with a belief in local talent and nature’s gifts.</p><a className="text-link green-link" href="#contact">Ask us about our oil <ArrowRight size={16} /></a><div className="aside-scribble">Pure nature,<br /><em>healthy life.</em></div></aside>
           </div>
         </section>
