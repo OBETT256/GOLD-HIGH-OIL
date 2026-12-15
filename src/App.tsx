@@ -1,104 +1,139 @@
-import { ArrowDown, ArrowRight, Check, Droplets, HeartPulse, Leaf, MapPin, Menu, MessageCircle, PackageCheck, Sprout, X } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowRight, Droplets, Leaf, MapPin, Menu, MessageCircle, PackageCheck, Sprout, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
-const activities = [
-  { icon: Droplets, title: 'Avocado oil production', copy: 'Carefully produced, high quality oil that brings the goodness of avocado to your table.' },
-  { icon: Sprout, title: 'Value addition', copy: 'Turning locally grown avocados into a product with lasting value for our community.' },
-  { icon: PackageCheck, title: 'Packaging & distribution', copy: 'Thoughtfully packaged in handy 250 ml bottles and 1 litre containers.' },
-  { icon: Leaf, title: 'Wellness products', copy: 'Promoting natural skincare and wellness, inspired by the avocado.' },
-]
+const navPages = [
+  ['Home', 'index.html'], ['Business', 'business.html'], ['Vision', 'vision.html'],
+  ['Mission', 'mission.html'], ['Problem', 'problem.html'], ['Solution', 'solution.html'],
+  ['Objectives', 'objectives.html'], ['Project Description', 'project-description.html'],
+  ['Our Oil', 'our-oil.html'], ['Activities', 'activities.html'],
+] as const
+
+const pages = {
+  business: {
+    title: 'Our Business', kicker: 'COMMUNITY AVOCADO VALUE ADDITION',
+    intro: 'Gold High Oil is the product of the Lokopio Community Avocado Oil Production Project in Yumbe District, Uganda.',
+    sections: [
+      { heading: 'From local harvest to local product', text: 'The project collects suitable surplus avocados from nearby farmers and processes them into avocado oil. This gives fruit more value close to where it is grown and creates a product that can be sold to households and businesses.' },
+      { heading: 'A community-led enterprise', text: 'The business is designed to connect farmers, local production and customers. Its growth plan starts at a small scale, builds practical production skills and expands as reliable supply and demand develop.' },
+      { heading: 'Who takes part', text: 'Local avocado farmers can supply suitable fruit. Young people and women are among the people the project aims to involve in production, packaging, sales and business skills.' },
+    ],
+  },
+  vision: {
+    title: 'Our Vision', kicker: 'WHERE WE WANT TO GO',
+    intro: 'To become a leading community avocado value addition project in Yumbe District.',
+    sections: [
+      { heading: 'A stronger local value chain', text: 'We see avocados grown in our area being used well, with less good fruit wasted and more value created in the community.' },
+      { heading: 'Opportunity that grows locally', text: 'Our vision includes meaningful employment, practical skills and improved livelihoods for farmers, young people and women.' },
+      { heading: 'Sustainable community production', text: 'We aim to grow carefully, make useful products from local resources and build a project that can serve Yumbe for the long term.' },
+    ],
+  },
+  mission: {
+    title: 'Our Mission', kicker: 'WHAT GUIDES OUR WORK',
+    intro: 'We transform surplus avocados into quality oil and useful products while creating local opportunity.',
+    sections: [
+      { heading: 'Make good use of avocados', text: 'We work to collect and process fruit that might otherwise go unused, turning it into avocado oil for customers.' },
+      { heading: 'Build skills through doing', text: 'Production, packaging and enterprise activities provide practical experience for young people and women.' },
+      { heading: 'Work with farmers', text: 'We aim to build fair, dependable relationships with local growers and support the value of their harvest.' },
+    ],
+  },
+  problem: {
+    title: 'The Problem', kicker: 'THE CHALLENGE IN LOKOPIO',
+    intro: 'When processing and market options are limited, surplus avocados can spoil before they reach a buyer.',
+    sections: [
+      { heading: 'Perishable fruit, narrow market window', text: 'Avocados do not keep indefinitely after harvest. Without nearby processing or dependable buyers, farmers can lose part of a good harvest.' },
+      { heading: 'Value leaves the community', text: 'Selling fresh fruit alone limits the ways local people can earn from the crop. Few processing opportunities also mean fewer entry points into production work.' },
+      { heading: 'A need for local opportunity', text: 'Unemployment is a challenge for young people and women. The project responds by developing a small-scale enterprise that links fruit use with practical work.' },
+    ],
+  },
+  solution: {
+    title: 'Our Solution', kicker: 'TURN SURPLUS INTO POSSIBILITY',
+    intro: 'A community-scale avocado oil operation can connect local harvests with processing, products and customers.',
+    sections: [
+      { heading: '1. Collect suitable fruit', text: 'Work with nearby growers to identify surplus avocados that can be processed.' },
+      { heading: '2. Process and package locally', text: 'Use appropriate small-scale methods to make avocado oil and prepare it in practical container sizes.' },
+      { heading: '3. Reach customers', text: 'Offer the oil to households and businesses, learn from customer feedback and strengthen local distribution.' },
+      { heading: '4. Build skills and grow', text: 'Create hands-on roles in production and sales, then explore additional products such as avocado soap as capacity allows.' },
+    ],
+  },
+  objectives: {
+    title: 'Project Objectives', kicker: 'THE RESULTS WE ARE WORKING TOWARD',
+    intro: 'The project’s objectives connect better use of local avocados with jobs, skills and income.',
+    sections: [
+      { heading: 'Reduce avoidable fruit waste', text: 'Collect and process suitable surplus avocados in Lokopio and surrounding communities.' },
+      { heading: 'Produce and sell avocado oil', text: 'Establish small-scale production and develop a consistent, marketable local product.' },
+      { heading: 'Create employment', text: 'Work toward an initial target of seven employment opportunities as the project becomes operational.' },
+      { heading: 'Support farmers and build skills', text: 'Buy suitable fruit at fair prices and provide practical production and enterprise experience for young people and women.' },
+      { heading: 'Develop the enterprise', text: 'Generate local income, grow customer reach and assess future products such as avocado soap and compost.' },
+    ],
+  },
+  'project-description': {
+    title: 'Project Description', kicker: 'LOKOPIO COMMUNITY AVOCADO OIL PROJECT',
+    intro: 'A locally rooted value addition project based in Lokopio Village, Yumbe District, Uganda.',
+    sections: [
+      { heading: 'Project focus', text: 'The project will source suitable avocados from local farmers, produce avocado oil, package it for sale and develop routes to local customers.' },
+      { heading: 'People and place', text: 'The project serves avocado farmers and households in Lokopio and nearby communities, with a focus on creating opportunities for young people and women.' },
+      { heading: 'A phased start', text: 'The existing plan sets a starting budget below UGX 1 million and a longer-term expansion funding target of UGX 15 million. These are planning targets; expansion will depend on resources and demand.' },
+      { heading: 'Early employment goal', text: 'The project aims to work toward seven employment opportunities as production and sales grow.' },
+    ],
+  },
+  'our-oil': {
+    title: 'Our Avocado Oil', kicker: 'MADE IN YUMBE, UGANDA',
+    intro: 'Gold High Oil is locally produced avocado oil made from avocados grown in our community.',
+    sections: [
+      { heading: 'A local product', text: 'The oil adds value to avocados by turning local fruit into a convenient product for homes and businesses.' },
+      { heading: 'Available pack sizes', text: 'The project plan features 250 ml bottles for everyday use and 1 litre containers for families and other regular users.' },
+      { heading: 'Ask about availability', text: 'Contact the Gold High Oil team for current product availability, packaging and ordering information.' },
+    ],
+  },
+  activities: {
+    title: 'Our Activities', kicker: 'HOW THE PROJECT WORKS',
+    intro: 'Each activity helps move the project from a local harvest to a useful product and stronger community enterprise.',
+    sections: [
+      { heading: 'Avocado collection', text: 'Coordinate with farmers and gather suitable surplus fruit for processing.' },
+      { heading: 'Oil production', text: 'Process avocados into oil with careful attention to handling, production and product quality.' },
+      { heading: 'Packaging and distribution', text: 'Prepare oil in planned 250 ml and 1 litre sizes and connect products with customers.' },
+      { heading: 'Skills and enterprise development', text: 'Build practical experience in production, product development, marketing and small business.' },
+      { heading: 'Future product exploration', text: 'Assess options such as avocado soap and compost as the project gains capacity.' },
+    ],
+  },
+} as const
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const file = window.location.pathname.split('/').filter(Boolean).pop()?.replace(/\.html$/, '') ?? 'index'
+  const pageKey = file === 'index' ? 'home' : file
+  const page = pages[pageKey as keyof typeof pages]
   const closeMenu = () => setMenuOpen(false)
 
-  return (
-    <>
-      <header className="site-header">
-        <a className="brand" href="#home" onClick={closeMenu} aria-label="Gold High Oil home">
-          <span className="brand-mark"><Droplets size={23} strokeWidth={2.2} /></span>
-          <span className="brand-name">GOLD HIGH OIL<small>PURE NATURE, HEALTHY LIFE</small></span>
-        </a>
-        <button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? <X /> : <Menu />}
-        </button>
-        <nav className={menuOpen ? 'navigation open' : 'navigation'} aria-label="Main navigation">
-          <a href="#home" onClick={closeMenu}>Home</a><a href="#business" onClick={closeMenu}>Business</a><a href="#vision" onClick={closeMenu}>Vision</a><a href="#mission" onClick={closeMenu}>Mission</a><a href="#problem" onClick={closeMenu}>Problem</a><a href="#solution" onClick={closeMenu}>Solution</a><a href="#objectives" onClick={closeMenu}>Objectives</a><a href="#project" onClick={closeMenu}>Project</a><a href="#products" onClick={closeMenu}>Our oil</a><a href="#activities" onClick={closeMenu}>Activities</a>
-          <a className="nav-contact" href="#contact" onClick={closeMenu}>Get in touch <ArrowRight size={16} /></a>
-        </nav>
-      </header>
+  useEffect(() => {
+    document.title = `${page?.title ?? 'Home'} | Gold High Oil`
+  }, [page])
 
-      <main>
-        <section className="hero" id="home">
-          <div className="hero-copy">
-            <span className="eyebrow"><span /> FROM THE HEART OF YUMBE, UGANDA</span>
-            <h1>A little more<br />goodness in <em>every drop.</em></h1>
-            <p>Locally produced avocado oil, made with care and rooted in the gifts of nature.</p>
-            <div className="hero-actions"><a className="button button-dark" href="#products">Discover our oil <ArrowRight size={17} /></a><a className="text-link" href="#story">Get to know us <ArrowDown size={15} /></a></div>
-            <div className="hero-note"><span className="note-icon"><Leaf size={18} /></span><span>Rooted in our community.<br /><b>Made with nature in mind.</b></span></div>
-          </div>
-          <div className="hero-art">
-            <div className="hero-photo-wrap"><img src={`${import.meta.env.BASE_URL}gold-high-oil-poster.png`} alt="Gold High Oil avocado oil, made in Uganda" /></div>
-            <div className="floating-note"><span className="drop-icon"><Droplets size={22} /></span><span><strong>Grown by nature</strong><small>Made locally in Yumbe</small></span></div>
-            <span className="sun-stamp">PURE<br />&amp; LOCAL</span>
-          </div>
-          <div className="hero-bottom"><span>GOODNESS FROM AVOCADO</span><span className="bottom-line"/><span>01 — 04</span></div>
-        </section>
-
-        <section className="values" aria-label="Our values">
-          <div className="value"><span><Leaf /></span><div><b>Nature inspired</b><small>Avocado at the heart of it</small></div></div>
-          <div className="value"><span><HeartPulse /></span><div><b>Made with care</b><small>Quality in every bottle</small></div></div>
-          <div className="value"><span><Sprout /></span><div><b>Locally rooted</b><small>From Yumbe, Uganda</small></div></div>
-          <div className="value"><span><PackageCheck /></span><div><b>Ready to share</b><small>Two convenient sizes</small></div></div>
-        </section>
-
-        <section className="story section" id="business">
-          <div className="story-image"><img src={`${import.meta.env.BASE_URL}gold-high-oil-poster.png`} alt="Fresh avocados and Gold High Oil products" /><span className="image-caption">A LOCAL PRODUCT, WITH A NATURAL ROOT</span></div>
-          <div className="story-copy"><span className="eyebrow">BUSINESS DESCRIPTION</span><h2>Good things grow<br />when we <em>grow together.</em></h2><p>The Lokopio Community Avocado Oil Production Project is a community-based business that collects surplus avocados from farmers and transforms them into avocado oil for sale.</p><p>The project aims to create employment, support farmers and improve household incomes.</p><a className="text-link green-link" href="#activities">Explore the activities <ArrowRight size={16} /></a><span className="story-decoration"><Leaf size={74} /></span></div>
-        </section>
-
-        <section className="statement-section section" id="vision"><span className="eyebrow">OUR VISION</span><h2>A clear picture<br />of the <em>future.</em></h2><div className="statement-panel"><Sprout size={25} /><p>To become a leading community avocado value addition project in Yumbe District, creating employment, reducing agricultural waste and improving people's livelihoods through sustainable production.</p></div></section>
-
-        <section className="statement-section mission-section section" id="mission"><span className="eyebrow">OUR MISSION</span><h2>What guides<br />our <em>work.</em></h2><div className="statement-panel"><Leaf size={25} /><p>To transform wasted and surplus avocados into quality avocado oil and other useful products, while providing employment opportunities, supporting local farmers and empowering young people and women through practical skills and entrepreneurship.</p></div></section>
-
-        <section className="problem-section section" id="problem"><div><span className="eyebrow">THE CHALLENGE</span><h2>Good fruit<br />shouldn’t <em>go to waste.</em></h2><p>In Lokopio Village and surrounding areas, limited processing facilities and market opportunities mean large quantities of avocados are wasted. Unemployment among young people and women is also a challenge.</p></div><div className="problem-stat"><strong>100<span>+ kg</span></strong><p>Estimated amount of avocado going to waste each week in the project area.</p></div></section>
-
-        <section className="solution-section section" id="solution"><div className="section-heading"><div><span className="eyebrow">THE PROPOSED SOLUTION</span><h2>Turn surplus<br />into <em>possibility.</em></h2></div><p>Small-scale avocado oil production can create a market for surplus fruit and practical opportunities in the community.</p></div><div className="solution-list"><article><span>01</span><b>Collect and process surplus avocados</b></article><article><span>02</span><b>Produce and sell quality avocado oil</b></article><article><span>03</span><b>Create employment opportunities</b></article><article><span>04</span><b>Support local farmers and train young people and women</b></article><article><span>05</span><b>Explore avocado soap and other useful products</b></article></div></section>
-
-        <section className="purpose section" id="objectives">
-          <div className="objectives-heading"><div><span className="eyebrow">THE ROAD AHEAD</span><h2>Our project <em>objectives.</em></h2></div></div>
-          <div className="objectives-grid">
-            <article className="objective"><span>01</span><div><h4>Reduce avocado waste</h4><p>Collect and process surplus fruit that might otherwise go to waste.</p></div></article>
-            <article className="objective"><span>02</span><div><h4>Produce quality oil</h4><p>Establish small-scale avocado oil production in the community.</p></div></article>
-            <article className="objective"><span>03</span><div><h4>Create employment</h4><p>Work toward at least seven employment opportunities.</p></div></article>
-            <article className="objective"><span>04</span><div><h4>Support local farmers</h4><p>Buy suitable surplus avocados from farmers at fair prices.</p></div></article>
-            <article className="objective"><span>05</span><div><h4>Empower youth and women</h4><p>Share practical production, business and entrepreneurship skills.</p></div></article>
-            <article className="objective"><span>06</span><div><h4>Generate local income</h4><p>Sell quality avocado oil to customers and businesses.</p></div></article>
-            <article className="objective"><span>07</span><div><h4>Grow into new products</h4><p>Explore avocado soap and compost as production expands.</p></div></article>
-          </div>
-        </section>
-
-        <section className="project-section section" id="project"><div className="section-heading"><div><span className="eyebrow">PROJECT DETAILS</span><h2>Rooted in <em>Lokopio.</em></h2></div><p>A community project for local farmers, households and future entrepreneurs.</p></div><div className="project-detail-grid"><article><span>PROJECT NAME</span><b>Lokopio Community Avocado Oil Production Project</b></article><article><span>LOCATION</span><b>Lokopio Village, Yumbe District, Uganda</b></article><article><span>PROJECT LEADER</span><b>Project Founder and Coordinator</b></article><article><span>PROJECT FOCUS</span><b>Agricultural value addition, oil extraction, product development and job creation</b></article><article><span>MAIN PRODUCT</span><b>Pure avocado oil</b></article><article><span>FUTURE PRODUCTS</span><b>Avocado soap and organic compost from suitable processing waste</b></article></div><div className="beneficiaries"><h3>Who the project serves</h3><div><span>Local avocado farmers</span><span>Unemployed young people</span><span>Women in the community</span><span>Households in Lokopio and surrounding communities</span></div></div><div className="project-targets"><article><span>INITIAL EMPLOYMENT TARGET</span><strong>7 opportunities</strong></article><article><span>STARTING BUDGET</span><strong>Below UGX 1 million</strong></article><article><span>LONGER-TERM EXPANSION FUNDING TARGET</span><strong>UGX 15 million</strong></article></div></section>
-
-        <section className="products section" id="products">
-          <div className="section-heading"><div><span className="eyebrow">MEET OUR AVOCADO OIL</span><h2>Goodness, <em>bottled.</em></h2></div><p>Pure. Natural. Local.<br />Choose a size that suits you.</p></div>
-          <div className="product-grid">
-            <article className="product-card"><div className="product-image bottle"><span className="product-badge">EVERYDAY SIZE</span><img src={`${import.meta.env.BASE_URL}gold-high-oil-poster.png`} alt="Gold High Oil 250 ml bottle" /></div><div className="product-info"><div><h3>Avocado Oil</h3><p>Pure nature, in every drop.</p></div><span className="size">250 ml</span></div></article>
-            <article className="product-card"><div className="product-image jug"><span className="product-badge">FAMILY SIZE</span><img src={`${import.meta.env.BASE_URL}gold-high-oil-poster.png`} alt="Gold High Oil 1 litre container" /></div><div className="product-info"><div><h3>Avocado Oil</h3><p>More goodness to share.</p></div><span className="size">1 litre</span></div></article>
-            <aside className="product-aside"><span className="aside-leaf"><Leaf /></span><span className="eyebrow">FROM OUR HOME TO YOURS</span><h3>Healthy choices<br />start close to home.</h3><p>Produced in Lokopio Village with a belief in local talent and nature’s gifts.</p><a className="text-link green-link" href="#contact">Ask us about our oil <ArrowRight size={16} /></a><div className="aside-scribble">Pure nature,<br /><em>healthy life.</em></div></aside>
-          </div>
-        </section>
-
-        <section className="activities section" id="activities">
-          <div className="section-heading"><div><span className="eyebrow">WHAT WE DO</span><h2>From fruit to <em>future.</em></h2></div><p>Adding value, creating opportunity,<br />and sharing what we grow.</p></div>
-          <div className="activity-grid">{activities.map(({ icon: Icon, title, copy }, i) => <article className="activity-card" key={title}><span className="activity-number">0{i + 1}</span><span className="activity-icon"><Icon size={25} /></span><h3>{title}</h3><p>{copy}</p><span className="activity-arrow"><ArrowRight size={17} /></span></article>)}</div>
-        </section>
-
-        <section className="contact section" id="contact"><div className="contact-inner"><div><span className="eyebrow">LET’S CONNECT</span><h2>Let’s grow<br />something <em>good.</em></h2><p>Interested in our avocado oil or what we do? We’d love to hear from you.</p></div><div className="contact-details"><a href="https://wa.me/256793622255" target="_blank" rel="noreferrer" className="contact-item"><span className="contact-icon"><MessageCircle /></span><span><small>CHAT WITH US ON WHATSAPP</small><b>0793 622 255</b></span><ArrowRight className="contact-arrow" size={19} /></a><div className="contact-item location-item"><span className="contact-icon"><MapPin /></span><span><small>FIND US</small><b>Lokopio Village</b><small className="address">Yumbe District, Uganda</small></span></div></div></div><div className="contact-footer"><span>GOLD HIGH OIL</span><span>PURE NATURE, HEALTHY LIFE</span></div></section>
-      </main>
-      <footer className="footer"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Droplets size={20} /></span><span className="brand-name">GOLD HIGH OIL<small>PURE NATURE, HEALTHY LIFE</small></span></a><span>© {new Date().getFullYear()} Gold High Oil · Yumbe, Uganda</span><a href="#home" className="back-top">BACK TO TOP ↑</a></footer>
-    </>
-  )
+  return <>
+    <header className="site-header">
+      <a className="brand" href={`${import.meta.env.BASE_URL}index.html`} onClick={closeMenu} aria-label="Gold High Oil home">
+        <span className="brand-mark"><Droplets size={23} strokeWidth={2.2} /></span>
+        <span className="brand-name">GOLD HIGH OIL<small>HEALTH CHOICE FOR BETTER TOMORROW</small></span>
+      </a>
+      <button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+      <nav className={menuOpen ? 'navigation open' : 'navigation'} aria-label="Main navigation">
+        {navPages.map(([label, path]) => <a key={path} href={`${import.meta.env.BASE_URL}${path}`} onClick={closeMenu}>{label}</a>)}
+      </nav>
+    </header>
+    {page ? <main className="separate-page">
+      <div className="page-banner"><span className="eyebrow">{page.kicker}</span><h1>{page.title}</h1><p>{page.intro}</p></div>
+      <div className="page-sections">{page.sections.map((section, index) => <article className="page-card" key={section.heading}><span className="page-card-number">{String(index + 1).padStart(2, '0')}</span><div><h2>{section.heading}</h2><p>{section.text}</p></div></article>)}</div>
+      <div className="page-contact"><span><Leaf size={22} /> Rooted in Lokopio Village, Yumbe District, Uganda</span><a href="https://wa.me/256793622255" target="_blank" rel="noreferrer">Contact us <ArrowRight size={16} /></a></div>
+    </main> : <main className="home-page">
+      <section className="hero">
+        <div className="hero-copy"><span className="eyebrow"><span /> FROM THE HEART OF YUMBE, UGANDA</span><h1>HEALTH CHOICE FOR<br />BETTER TOMORROW</h1><p>Locally produced avocado oil from Lokopio Village, where community-grown fruit becomes a product made with care.</p><div className="hero-actions"><a className="button button-dark" href={`${import.meta.env.BASE_URL}our-oil.html`}>Discover our oil <ArrowRight size={17} /></a><a className="text-link" href={`${import.meta.env.BASE_URL}business.html`}>About our business <ArrowRight size={15} /></a></div><div className="hero-note"><span className="note-icon"><Leaf size={18} /></span><span>Local avocados.<br /><b>Value created in Yumbe.</b></span></div></div>
+        <div className="hero-art"><div className="hero-photo-wrap"><img src={`${import.meta.env.BASE_URL}gold-high-oil-poster.png`} alt="Gold High Oil avocado oil, made in Uganda" /></div><div className="floating-note"><span className="drop-icon"><Droplets size={22} /></span><span><strong>Grown by nature</strong><small>Made locally in Yumbe</small></span></div><span className="sun-stamp">PURE<br />&amp; LOCAL</span></div>
+        <div className="hero-bottom"><span>GOLD HIGH OIL</span><span className="bottom-line"/><span>LOKOPIO · YUMBE</span></div>
+      </section>
+      <section className="home-highlights"><article><Sprout /><h2>Local value</h2><p>We work to make better use of avocados grown by farmers in our community.</p><a href={`${import.meta.env.BASE_URL}business.html`}>Our business <ArrowRight size={15} /></a></article><article><PackageCheck /><h2>A product from Yumbe</h2><p>Our focus is locally produced avocado oil, planned in convenient 250 ml and 1 litre sizes.</p><a href={`${import.meta.env.BASE_URL}our-oil.html`}>Our oil <ArrowRight size={15} /></a></article><article><MapPin /><h2>Rooted in Lokopio</h2><p>The project connects local farmers, practical production and opportunities for the community.</p><a href={`${import.meta.env.BASE_URL}project-description.html`}>Project details <ArrowRight size={15} /></a></article></section>
+    </main>}
+    <footer className="footer"><a className="brand footer-brand" href={`${import.meta.env.BASE_URL}index.html`}><span className="brand-mark"><Droplets size={20} /></span><span className="brand-name">GOLD HIGH OIL<small>HEALTH CHOICE FOR BETTER TOMORROW</small></span></a><span>© {new Date().getFullYear()} Gold High Oil · Yumbe, Uganda</span><a href="https://wa.me/256793622255" className="back-top"><MessageCircle size={14} /> WHATSAPP</a></footer>
+  </>
 }
 
 export default App
